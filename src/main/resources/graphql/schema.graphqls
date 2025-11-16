@@ -1,0 +1,62 @@
+# Type Compte (doit correspondre à CompteDTO)
+type Compte {
+    id: ID!
+    solde: Float!
+    dateCreation: String!
+    type: TypeCompte!
+}
+
+# Enum pour le type de compte
+enum TypeCompte {
+    COURANT
+    EPARGNE
+}
+
+# Input pour créer un compte
+input CompteInput {
+    solde: Float!
+    dateCreation: String!
+    type: TypeCompte!
+}
+
+# Input pour mettre à jour un compte
+input CompteUpdateInput {
+    solde: Float
+    dateCreation: String
+    type: TypeCompte
+}
+
+# Type pour les statistiques
+type CompteStats {
+    totalComptes: Int!
+    soldeMoyen: Float!
+    soldeTotal: Float!
+    nombreCompteCourant: Int!
+    nombreCompteEpargne: Int!
+}
+
+# Input pour le virement
+input VirementInput {
+    idSource: ID!
+    idDestination: ID!
+    montant: Float!
+}
+
+# Queries (lecture)
+type Query {
+    allComptes: [Compte!]!
+    compteById(id: ID!): Compte
+    comptesByType(type: TypeCompte!): [Compte!]!
+    comptesBySolde(montant: Float!): [Compte!]!
+    compteStats: CompteStats!
+}
+
+# Mutations (écriture)
+type Mutation {
+    createCompte(input: CompteInput!): Compte!
+    updateCompte(id: ID!, input: CompteUpdateInput!): Compte
+    deleteCompte(id: ID!): Boolean!
+    deposer(id: ID!, montant: Float!): Compte
+    retirer(id: ID!, montant: Float!): Compte
+    virement(input: VirementInput!): Boolean!
+}
